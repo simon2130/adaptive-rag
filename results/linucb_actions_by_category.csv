@@ -1,0 +1,5 @@
+category,k1,k3,k5,abstain
+answerable,0.270,0.404,0.260,0.066
+off-topic,0.061,0.054,0.025,0.861
+other-technology,0.110,0.130,0.043,0.717
+hard-negative,0.153,0.166,0.075,0.606

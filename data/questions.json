@@ -1,0 +1,3256 @@
+[
+ {
+  "question": "How do I make a query parameter optional?",
+  "reference_answer": "Give the parameter a default value of None, e.g. q: str | None = None.",
+  "gold_sources": [
+   "tutorial/query-params.md"
+  ],
+  "key_terms": [
+   "None"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project1",
+  "id": 1
+ },
+ {
+  "question": "If a route has skip=0 and limit=10 as defaults and I request /items/?skip=20, what values does my function get?",
+  "reference_answer": "skip=20 (from the URL) and limit=10 (the default).",
+  "gold_sources": [
+   "tutorial/query-params.md"
+  ],
+  "key_terms": [
+   "20",
+   "10"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project1",
+  "id": 2
+ },
+ {
+  "question": "What exactly is the query part of a URL?",
+  "reference_answer": "The set of key-value pairs after the ? in a URL, separated by & characters.",
+  "gold_sources": [
+   "tutorial/query-params.md"
+  ],
+  "key_terms": [
+   "?",
+   "&"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project1",
+  "id": 3
+ },
+ {
+  "question": "What response do I get if a path parameter declared as int receives the value foo?",
+  "reference_answer": "An HTTP error with a JSON detail saying the input should be a valid integer (type int_parsing), pointing to path > item_id.",
+  "gold_sources": [
+   "tutorial/path-params.md"
+  ],
+  "key_terms": [
+   "integer",
+   "error|invalid"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project1",
+  "id": 4
+ },
+ {
+  "question": "How do I declare the type of a path parameter?",
+  "reference_answer": "Use standard Python type annotations on the function parameter, e.g. item_id: int.",
+  "gold_sources": [
+   "tutorial/path-params.md"
+  ],
+  "key_terms": [
+   "annotation|type hint",
+   "int"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project1",
+  "id": 5
+ },
+ {
+  "question": "How do I declare the JSON body that a client sends to my endpoint?",
+  "reference_answer": "Create a Pydantic model that inherits from BaseModel and declare it as the type of a path operation function parameter.",
+  "gold_sources": [
+   "tutorial/body.md"
+  ],
+  "key_terms": [
+   "BaseModel",
+   "Pydantic"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project1",
+  "id": 6
+ },
+ {
+  "question": "Can a GET request carry a request body in FastAPI?",
+  "reference_answer": "It is supported only for extreme cases but discouraged: behavior is undefined in the specs, Swagger UI will not document the body and proxies may not support it.",
+  "gold_sources": [
+   "tutorial/body.md"
+  ],
+  "key_terms": [
+   "discouraged|not recommended|undefined|avoid|extreme"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project1",
+  "id": 7
+ },
+ {
+  "question": "Which HTTP methods should I use to send data to my API?",
+  "reference_answer": "POST (most common), PUT, DELETE or PATCH.",
+  "gold_sources": [
+   "tutorial/body.md"
+  ],
+  "key_terms": [
+   "POST",
+   "PUT",
+   "DELETE|PATCH"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project1",
+  "id": 8
+ },
+ {
+  "question": "A client asks for an item that does not exist. How do I send back a not found response?",
+  "reference_answer": "Raise an HTTPException with status_code=404 and a detail message.",
+  "gold_sources": [
+   "tutorial/handling-errors.md"
+  ],
+  "key_terms": [
+   "HTTPException",
+   "404"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project1",
+  "id": 9
+ },
+ {
+  "question": "Do I return or raise an HTTPException?",
+  "reference_answer": "You raise it, because it is a normal Python exception; raising stops the rest of the path operation code.",
+  "gold_sources": [
+   "tutorial/handling-errors.md"
+  ],
+  "key_terms": [
+   "raise",
+   "exception"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project1",
+  "id": 10
+ },
+ {
+  "question": "Can the detail of an HTTPException be something other than a string?",
+  "reference_answer": "Yes, any value convertible to JSON such as a dict or a list.",
+  "gold_sources": [
+   "tutorial/handling-errors.md"
+  ],
+  "key_terms": [
+   "dict|list",
+   "JSON"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project1",
+  "id": 11
+ },
+ {
+  "question": "How can I run a slow job, like sending an email, after the response has already been returned?",
+  "reference_answer": "Declare a BackgroundTasks parameter in the path operation function and call add_task() with the task function and its arguments.",
+  "gold_sources": [
+   "tutorial/background-tasks.md"
+  ],
+  "key_terms": [
+   "BackgroundTasks",
+   "add_task"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project1",
+  "id": 12
+ },
+ {
+  "question": "What arguments does add_task receive?",
+  "reference_answer": "The task function, then any positional arguments, then any keyword arguments to pass to that function.",
+  "gold_sources": [
+   "tutorial/background-tasks.md"
+  ],
+  "key_terms": [
+   "function",
+   "arguments|args|kwargs|parameters"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project1",
+  "id": 13
+ },
+ {
+  "question": "When should I use Celery instead of BackgroundTasks?",
+  "reference_answer": "For heavy background computation that does not need to share memory or variables with the app, or that must run in multiple processes or servers.",
+  "gold_sources": [
+   "tutorial/background-tasks.md"
+  ],
+  "key_terms": [
+   "heavy|expensive|intensive",
+   "process|server"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project1",
+  "id": 14
+ },
+ {
+  "question": "How do I let a frontend on a different domain call my API?",
+  "reference_answer": "Add CORSMiddleware to the app with a list of allowed origins (allow_origins).",
+  "gold_sources": [
+   "tutorial/cors.md"
+  ],
+  "key_terms": [
+   "CORSMiddleware",
+   "allow_origins"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project1",
+  "id": 15
+ },
+ {
+  "question": "Why does allow_origins=['*'] not work when my frontend sends cookies or Authorization headers?",
+  "reference_answer": "A wildcard excludes anything involving credentials; origins, methods and headers must be specified explicitly when allow_credentials is True.",
+  "gold_sources": [
+   "tutorial/cors.md"
+  ],
+  "key_terms": [
+   "credentials",
+   "explicit|specify"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project1",
+  "id": 16
+ },
+ {
+  "question": "What HTTP methods does CORSMiddleware allow by default?",
+  "reference_answer": "Only GET.",
+  "gold_sources": [
+   "tutorial/cors.md"
+  ],
+  "key_terms": [
+   "GET"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project1",
+  "id": 17
+ },
+ {
+  "question": "How long do browsers cache CORS responses by default?",
+  "reference_answer": "600 seconds (max_age default).",
+  "gold_sources": [
+   "tutorial/cors.md"
+  ],
+  "key_terms": [
+   "600"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project1",
+  "id": 18
+ },
+ {
+  "question": "What counts as an origin in CORS?",
+  "reference_answer": "The combination of protocol, domain and port; differences in any of them make a different origin.",
+  "gold_sources": [
+   "tutorial/cors.md"
+  ],
+  "key_terms": [
+   "protocol",
+   "domain",
+   "port"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project1",
+  "id": 19
+ },
+ {
+  "question": "How do I accept a file upload from a client?",
+  "reference_answer": "Declare a parameter with File or UploadFile (after installing python-multipart), since files are sent as form data.",
+  "gold_sources": [
+   "tutorial/request-files.md"
+  ],
+  "key_terms": [
+   "UploadFile|File",
+   "multipart"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project1",
+  "id": 20
+ },
+ {
+  "question": "Why would I use UploadFile instead of bytes for uploads?",
+  "reference_answer": "UploadFile uses a spooled file (memory up to a limit then disk), so it handles large files, exposes metadata and has an async file-like interface.",
+  "gold_sources": [
+   "tutorial/request-files.md"
+  ],
+  "key_terms": [
+   "spooled|memory",
+   "large|disk"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project1",
+  "id": 21
+ },
+ {
+  "question": "What attributes does UploadFile expose?",
+  "reference_answer": "filename, content_type and file (a SpooledTemporaryFile).",
+  "gold_sources": [
+   "tutorial/request-files.md"
+  ],
+  "key_terms": [
+   "filename",
+   "content_type"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project1",
+  "id": 22
+ },
+ {
+  "question": "How do I change the HTTP status code of a response?",
+  "reference_answer": "Pass the status_code parameter to the path operation decorator (e.g. @app.post(..., status_code=201)).",
+  "gold_sources": [
+   "tutorial/response-status-code.md"
+  ],
+  "key_terms": [
+   "status_code"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project1",
+  "id": 23
+ },
+ {
+  "question": "Which status code should I return after creating a new record?",
+  "reference_answer": "201, Created.",
+  "gold_sources": [
+   "tutorial/response-status-code.md"
+  ],
+  "key_terms": [
+   "201"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project1",
+  "id": 24
+ },
+ {
+  "question": "How do I write automated tests for my FastAPI app?",
+  "reference_answer": "Use TestClient (needs httpx) with pytest: create a client from the app, call it like httpx and assert on the response.",
+  "gold_sources": [
+   "tutorial/testing.md"
+  ],
+  "key_terms": [
+   "TestClient",
+   "pytest"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project1",
+  "id": 25
+ },
+ {
+  "question": "Do my test functions need to be async?",
+  "reference_answer": "No, test functions are normal def functions and calls to the client are normal calls without await.",
+  "gold_sources": [
+   "tutorial/testing.md"
+  ],
+  "key_terms": [
+   "no|not need|don't need|normal|regular|plain"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project1",
+  "id": 26
+ },
+ {
+  "question": "How do I serve static files such as images or CSS?",
+  "reference_answer": "Import StaticFiles and mount a StaticFiles(directory=...) instance on a path such as /static.",
+  "gold_sources": [
+   "tutorial/static-files.md"
+  ],
+  "key_terms": [
+   "StaticFiles",
+   "mount"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project1",
+  "id": 27
+ },
+ {
+  "question": "What does it mean to mount an application?",
+  "reference_answer": "Adding a complete independent application at a specific path that handles all sub-paths; its docs and OpenAPI are not part of the main app.",
+  "gold_sources": [
+   "tutorial/static-files.md"
+  ],
+  "key_terms": [
+   "mount",
+   "independent|separate|sub-application|sub application"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project1",
+  "id": 28
+ },
+ {
+  "question": "How do I write a function that runs for every request and response?",
+  "reference_answer": "Use the @app.middleware('http') decorator on a function that receives request and call_next and returns the response.",
+  "gold_sources": [
+   "tutorial/middleware.md"
+  ],
+  "key_terms": [
+   "middleware",
+   "call_next"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project1",
+  "id": 29
+ },
+ {
+  "question": "If I add several middlewares, which one runs first?",
+  "reference_answer": "The last middleware added is outermost and runs first on the request path and last on the response path.",
+  "gold_sources": [
+   "tutorial/middleware.md"
+  ],
+  "key_terms": [
+   "last|outermost",
+   "first"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project1",
+  "id": 30
+ },
+ {
+  "question": "How do I limit a query parameter to at most 50 characters?",
+  "reference_answer": "Use Annotated[str | None, Query(max_length=50)].",
+  "gold_sources": [
+   "tutorial/query-params-str-validations.md"
+  ],
+  "key_terms": [
+   "Query",
+   "max_length"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project1",
+  "id": 31
+ },
+ {
+  "question": "Can I validate a query parameter against a regular expression?",
+  "reference_answer": "Yes, with the pattern parameter of Query.",
+  "gold_sources": [
+   "tutorial/query-params-str-validations.md"
+  ],
+  "key_terms": [
+   "pattern"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project1",
+  "id": 32
+ },
+ {
+  "question": "How do I require a path parameter to be an integer greater than or equal to 1?",
+  "reference_answer": "Use Path(ge=1) in Annotated.",
+  "gold_sources": [
+   "tutorial/path-params-numeric-validations.md"
+  ],
+  "key_terms": [
+   "Path",
+   "ge"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project1",
+  "id": 33
+ },
+ {
+  "question": "How can I stop a user's password from appearing in the API response?",
+  "reference_answer": "Declare an output model without the password field and use it as response_model (or return type) so FastAPI filters the data.",
+  "gold_sources": [
+   "tutorial/response-model.md"
+  ],
+  "key_terms": [
+   "response_model|output model|return type",
+   "password"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project1",
+  "id": 34
+ },
+ {
+  "question": "What happens if I declare both a return type annotation and response_model?",
+  "reference_answer": "The response_model takes priority and is the one FastAPI uses.",
+  "gold_sources": [
+   "tutorial/response-model.md"
+  ],
+  "key_terms": [
+   "response_model",
+   "priority|precedence|takes"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project1",
+  "id": 35
+ },
+ {
+  "question": "How do I share logic like common query parameters between several endpoints?",
+  "reference_answer": "Write a dependency function and declare it with Depends(), passing the function without calling it.",
+  "gold_sources": [
+   "tutorial/dependencies/index.md"
+  ],
+  "key_terms": [
+   "Depends"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project1",
+  "id": 36
+ },
+ {
+  "question": "How does FastAPI read headers like user-agent from a parameter named user_agent?",
+  "reference_answer": "Header automatically converts underscores to hyphens; set convert_underscores=False to disable it.",
+  "gold_sources": [
+   "tutorial/header-params.md"
+  ],
+  "key_terms": [
+   "underscore",
+   "hyphen|dash"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project1",
+  "id": 37
+ },
+ {
+  "question": "Should I define my endpoints with async def or def?",
+  "reference_answer": "Use async def if your libraries support await; otherwise use normal def. You can mix both and FastAPI handles them correctly.",
+  "gold_sources": [
+   "async.md"
+  ],
+  "key_terms": [
+   "await",
+   "def"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project1",
+  "id": 38
+ },
+ {
+  "question": "What do I need to install to receive form fields?",
+  "reference_answer": "python-multipart, and then declare parameters with Form.",
+  "gold_sources": [
+   "tutorial/request-forms.md"
+  ],
+  "key_terms": [
+   "python-multipart",
+   "Form"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project1",
+  "id": 39
+ },
+ {
+  "question": "What is the difference between PUT and PATCH for updating data?",
+  "reference_answer": "PUT replaces the existing data; PATCH updates partially, typically using exclude_unset in model_dump to apply only the sent fields.",
+  "gold_sources": [
+   "tutorial/body-updates.md"
+  ],
+  "key_terms": [
+   "PUT",
+   "PATCH",
+   "partial|exclude_unset"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project1",
+  "id": 40
+ },
+ {
+  "question": "What library does the docs example use for SQL databases?",
+  "reference_answer": "SQLModel, built on SQLAlchemy and Pydantic; table models use table=True.",
+  "gold_sources": [
+   "tutorial/sql-databases.md"
+  ],
+  "key_terms": [
+   "SQLModel"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project1",
+  "id": 41
+ },
+ {
+  "question": "What does tokenUrl mean in OAuth2PasswordBearer?",
+  "reference_answer": "The URL the client uses to send the username and password to get a token; requests then send Authorization: Bearer <token>.",
+  "gold_sources": [
+   "tutorial/security/first-steps.md"
+  ],
+  "key_terms": [
+   "url",
+   "username|password"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project1",
+  "id": 42
+ },
+ {
+  "question": "Where is the OpenAPI schema served by default and how can I change it?",
+  "reference_answer": "At /openapi.json; change it with the openapi_url parameter.",
+  "gold_sources": [
+   "tutorial/metadata.md"
+  ],
+  "key_terms": [
+   "openapi.json",
+   "openapi_url"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project1",
+  "id": 43
+ },
+ {
+  "question": "How do I start the server from inside my Python file for debugging?",
+  "reference_answer": "Import uvicorn and call uvicorn.run(app, host=..., port=...) inside an if __name__ == '__main__' block.",
+  "gold_sources": [
+   "tutorial/debugging.md"
+  ],
+  "key_terms": [
+   "uvicorn.run"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project1",
+  "id": 44
+ },
+ {
+  "question": "Who won the 2022 football World Cup?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "off-topic",
+  "origin": "project1",
+  "id": 45
+ },
+ {
+  "question": "What is a good recipe for sourdough bread?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "off-topic",
+  "origin": "project1",
+  "id": 46
+ },
+ {
+  "question": "How do I train a convolutional neural network on image data with PyTorch?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "off-topic",
+  "origin": "project1",
+  "id": 47
+ },
+ {
+  "question": "How do I document extra responses, like a 404 with its own model, in the OpenAPI schema?",
+  "reference_answer": "Use the responses parameter of the decorator, mapping status codes to dicts that can include a model.",
+  "gold_sources": [
+   "advanced/additional-responses.md"
+  ],
+  "key_terms": [
+   "responses",
+   "model"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 48
+ },
+ {
+  "question": "How can one endpoint return 200 when updating and 201 when creating?",
+  "reference_answer": "Return a JSONResponse directly with the status_code you want.",
+  "gold_sources": [
+   "advanced/additional-status-codes.md"
+  ],
+  "key_terms": [
+   "JSONResponse",
+   "status_code"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 49
+ },
+ {
+  "question": "How do I make a dependency configurable with a parameter?",
+  "reference_answer": "Make a class with __call__ and a parameterized __init__, then use an instance as the dependency.",
+  "gold_sources": [
+   "advanced/advanced-dependencies.md"
+  ],
+  "key_terms": [
+   "__call__",
+   "instance"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 50
+ },
+ {
+  "question": "How do I test async code with an async HTTP client?",
+  "reference_answer": "Use httpx AsyncClient with ASGITransport and mark the test async (anyio/pytest).",
+  "gold_sources": [
+   "advanced/async-tests.md"
+  ],
+  "key_terms": [
+   "AsyncClient",
+   "async"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 51
+ },
+ {
+  "question": "How do I tell my app it is served under a path prefix behind a proxy?",
+  "reference_answer": "Set root_path (e.g. with --root-path in the CLI).",
+  "gold_sources": [
+   "advanced/behind-a-proxy.md"
+  ],
+  "key_terms": [
+   "root_path"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 52
+ },
+ {
+  "question": "How do I return HTML directly from a path operation?",
+  "reference_answer": "Return an HTMLResponse or set response_class=HTMLResponse.",
+  "gold_sources": [
+   "advanced/custom-response.md"
+  ],
+  "key_terms": [
+   "HTMLResponse"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 53
+ },
+ {
+  "question": "How do I return a file for download?",
+  "reference_answer": "Return a FileResponse with the file path.",
+  "gold_sources": [
+   "advanced/custom-response.md"
+  ],
+  "key_terms": [
+   "FileResponse"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 54
+ },
+ {
+  "question": "Can I use plain Python dataclasses instead of Pydantic models?",
+  "reference_answer": "Yes, FastAPI supports standard dataclasses.",
+  "gold_sources": [
+   "advanced/dataclasses.md"
+  ],
+  "key_terms": [
+   "dataclass"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 55
+ },
+ {
+  "question": "How do I run code at application startup and shutdown?",
+  "reference_answer": "Use a lifespan async context manager passed to FastAPI(lifespan=...); code before yield runs at startup, after at shutdown.",
+  "gold_sources": [
+   "advanced/events.md"
+  ],
+  "key_terms": [
+   "lifespan",
+   "yield"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 56
+ },
+ {
+  "question": "How can I generate a client SDK for my API?",
+  "reference_answer": "Use the OpenAPI schema with an SDK generator.",
+  "gold_sources": [
+   "advanced/generate-clients.md"
+  ],
+  "key_terms": [
+   "OpenAPI",
+   "client"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 57
+ },
+ {
+  "question": "How do I redirect all HTTP requests to HTTPS?",
+  "reference_answer": "Add HTTPSRedirectMiddleware.",
+  "gold_sources": [
+   "advanced/middleware.md"
+  ],
+  "key_terms": [
+   "HTTPSRedirectMiddleware"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 58
+ },
+ {
+  "question": "How do I compress responses with GZip?",
+  "reference_answer": "Add GZipMiddleware.",
+  "gold_sources": [
+   "advanced/middleware.md"
+  ],
+  "key_terms": [
+   "GZipMiddleware"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 59
+ },
+ {
+  "question": "How do I only accept requests for certain Host headers?",
+  "reference_answer": "Add TrustedHostMiddleware with allowed_hosts.",
+  "gold_sources": [
+   "advanced/middleware.md"
+  ],
+  "key_terms": [
+   "TrustedHostMiddleware",
+   "allowed_hosts"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 60
+ },
+ {
+  "question": "How do I document webhooks that my API sends in the OpenAPI schema?",
+  "reference_answer": "Use app.webhooks.post/... to declare them.",
+  "gold_sources": [
+   "advanced/openapi-webhooks.md"
+  ],
+  "key_terms": [
+   "webhooks"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 61
+ },
+ {
+  "question": "How do I set a custom operation ID for a path operation?",
+  "reference_answer": "Pass operation_id to the decorator.",
+  "gold_sources": [
+   "advanced/path-operation-advanced-configuration.md"
+  ],
+  "key_terms": [
+   "operation_id"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 62
+ },
+ {
+  "question": "How do I hide an endpoint from the generated OpenAPI docs?",
+  "reference_answer": "Set include_in_schema=False.",
+  "gold_sources": [
+   "advanced/path-operation-advanced-configuration.md"
+  ],
+  "key_terms": [
+   "include_in_schema",
+   "False"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 63
+ },
+ {
+  "question": "How do I set a cookie on the response?",
+  "reference_answer": "Declare a Response parameter and call response.set_cookie().",
+  "gold_sources": [
+   "advanced/response-cookies.md"
+  ],
+  "key_terms": [
+   "set_cookie"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 64
+ },
+ {
+  "question": "How do I add a custom header to the response?",
+  "reference_answer": "Declare a Response parameter and set response.headers[...].",
+  "gold_sources": [
+   "advanced/response-headers.md"
+  ],
+  "key_terms": [
+   "Response",
+   "headers"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 65
+ },
+ {
+  "question": "How do I protect an endpoint with HTTP Basic authentication?",
+  "reference_answer": "Use HTTPBasic as a dependency to get HTTPBasicCredentials.",
+  "gold_sources": [
+   "advanced/security/http-basic-auth.md"
+  ],
+  "key_terms": [
+   "HTTPBasic",
+   "HTTPBasicCredentials"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 66
+ },
+ {
+  "question": "What are OAuth2 scopes used for?",
+  "reference_answer": "Scopes give fine-grained permissions to tokens.",
+  "gold_sources": [
+   "advanced/security/oauth2-scopes.md"
+  ],
+  "key_terms": [
+   "permission",
+   "scope"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 67
+ },
+ {
+  "question": "How do I manage settings and environment variables in my app?",
+  "reference_answer": "Use a pydantic-settings BaseSettings class.",
+  "gold_sources": [
+   "advanced/settings.md"
+  ],
+  "key_terms": [
+   "BaseSettings",
+   "pydantic"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 68
+ },
+ {
+  "question": "How do I load settings from a .env file?",
+  "reference_answer": "Set model_config/env_file in the settings class (SettingsConfigDict).",
+  "gold_sources": [
+   "advanced/settings.md"
+  ],
+  "key_terms": [
+   ".env",
+   "env_file"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 69
+ },
+ {
+  "question": "How do I stream a response body instead of returning it all at once?",
+  "reference_answer": "Return a StreamingResponse (or yield from the path operation).",
+  "gold_sources": [
+   "advanced/stream-data.md"
+  ],
+  "key_terms": [
+   "StreamingResponse|yield",
+   "stream"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 70
+ },
+ {
+  "question": "How do I mount a second application at /subapi?",
+  "reference_answer": "app.mount('/subapi', subapi).",
+  "gold_sources": [
+   "advanced/sub-applications.md"
+  ],
+  "key_terms": [
+   "mount",
+   "subapi"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 71
+ },
+ {
+  "question": "How do I render HTML pages with templates?",
+  "reference_answer": "Use Jinja2Templates and TemplateResponse.",
+  "gold_sources": [
+   "advanced/templates.md"
+  ],
+  "key_terms": [
+   "Jinja2Templates"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 72
+ },
+ {
+  "question": "How do I replace a dependency while testing?",
+  "reference_answer": "Set app.dependency_overrides[original] = replacement.",
+  "gold_sources": [
+   "advanced/testing-dependencies.md"
+  ],
+  "key_terms": [
+   "dependency_overrides"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 73
+ },
+ {
+  "question": "How do I test the code that runs at startup and shutdown?",
+  "reference_answer": "Use TestClient as a context manager so lifespan events run.",
+  "gold_sources": [
+   "advanced/testing-events.md"
+  ],
+  "key_terms": [
+   "with TestClient|lifespan",
+   "with"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 74
+ },
+ {
+  "question": "How do I test a WebSocket endpoint?",
+  "reference_answer": "Use client.websocket_connect() in a with block.",
+  "gold_sources": [
+   "advanced/testing-websockets.md"
+  ],
+  "key_terms": [
+   "websocket_connect"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 75
+ },
+ {
+  "question": "How do I get the client's IP address inside a path operation?",
+  "reference_answer": "Declare a Request parameter and read request.client.host.",
+  "gold_sources": [
+   "advanced/using-request-directly.md"
+  ],
+  "key_terms": [
+   "Request",
+   "client.host"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 76
+ },
+ {
+  "question": "How do I create a WebSocket endpoint?",
+  "reference_answer": "Use @app.websocket with a WebSocket parameter and await websocket.accept().",
+  "gold_sources": [
+   "advanced/websockets.md"
+  ],
+  "key_terms": [
+   "WebSocket",
+   "accept"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 77
+ },
+ {
+  "question": "How do I include a Flask app inside FastAPI?",
+  "reference_answer": "Wrap the Flask app in WSGIMiddleware and mount it.",
+  "gold_sources": [
+   "advanced/wsgi.md"
+  ],
+  "key_terms": [
+   "WSGIMiddleware",
+   "mount"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 78
+ },
+ {
+  "question": "How do I run my FastAPI app in a Docker container?",
+  "reference_answer": "Write a Dockerfile that installs requirements and runs the server.",
+  "gold_sources": [
+   "deployment/docker.md"
+  ],
+  "key_terms": [
+   "Dockerfile"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 79
+ },
+ {
+  "question": "What does replication mean in deployment, and why is it needed?",
+  "reference_answer": "Running multiple processes of the app to handle more requests.",
+  "gold_sources": [
+   "deployment/concepts.md"
+  ],
+  "key_terms": [
+   "replication",
+   "process"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 80
+ },
+ {
+  "question": "What is a TLS termination proxy?",
+  "reference_answer": "A proxy in front of the app that handles HTTPS and forwards plain HTTP.",
+  "gold_sources": [
+   "deployment/https.md"
+  ],
+  "key_terms": [
+   "TLS",
+   "proxy"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 81
+ },
+ {
+  "question": "How do I run the server manually in production?",
+  "reference_answer": "Use the fastapi run command.",
+  "gold_sources": [
+   "deployment/manually.md"
+  ],
+  "key_terms": [
+   "fastapi run"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 82
+ },
+ {
+  "question": "How do I start several worker processes?",
+  "reference_answer": "Pass --workers to the server command.",
+  "gold_sources": [
+   "deployment/server-workers.md"
+  ],
+  "key_terms": [
+   "--workers"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 83
+ },
+ {
+  "question": "How should I pin the FastAPI version in my requirements?",
+  "reference_answer": "Pin an exact version, e.g. fastapi==0.x.y.",
+  "gold_sources": [
+   "deployment/versions.md"
+  ],
+  "key_terms": [
+   "pin",
+   "=="
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 84
+ },
+ {
+  "question": "How do I start a development server that reloads automatically?",
+  "reference_answer": "Run fastapi dev.",
+  "gold_sources": [
+   "fastapi-cli.md"
+  ],
+  "key_terms": [
+   "fastapi dev"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 85
+ },
+ {
+  "question": "What is an environment variable?",
+  "reference_answer": "A value that lives outside your Python code, in the operating system, and can be read by programs.",
+  "gold_sources": [
+   "environment-variables.md"
+  ],
+  "key_terms": [
+   "outside",
+   "operating system"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 86
+ },
+ {
+  "question": "How do I create a virtual environment?",
+  "reference_answer": "python -m venv .venv.",
+  "gold_sources": [
+   "virtual-environments.md"
+  ],
+  "key_terms": [
+   "venv"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 87
+ },
+ {
+  "question": "How can I turn off the OpenAPI docs in production?",
+  "reference_answer": "Make openapi_url a setting and set it to an empty value (or None) in production.",
+  "gold_sources": [
+   "how-to/conditional-openapi.md"
+  ],
+  "key_terms": [
+   "openapi_url",
+   "environment variable|setting"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 88
+ },
+ {
+  "question": "How do I turn off syntax highlighting in Swagger UI?",
+  "reference_answer": "Pass swagger_ui_parameters={'syntaxHighlight': False}.",
+  "gold_sources": [
+   "how-to/configure-swagger-ui.md"
+  ],
+  "key_terms": [
+   "swagger_ui_parameters",
+   "syntaxHighlight"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 89
+ },
+ {
+  "question": "How do I serve the Swagger UI files from my own server instead of a CDN?",
+  "reference_answer": "Disable the default docs, mount static files and define custom docs path operations.",
+  "gold_sources": [
+   "how-to/custom-docs-ui-assets.md"
+  ],
+  "key_terms": [
+   "StaticFiles",
+   "swagger"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 90
+ },
+ {
+  "question": "How do I create a custom APIRoute class?",
+  "reference_answer": "Subclass APIRoute and set it as route_class.",
+  "gold_sources": [
+   "how-to/custom-request-and-route.md"
+  ],
+  "key_terms": [
+   "APIRoute",
+   "route_class"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 91
+ },
+ {
+  "question": "How do I customize the generated OpenAPI schema?",
+  "reference_answer": "Use get_openapi and override app.openapi.",
+  "gold_sources": [
+   "how-to/extending-openapi.md"
+  ],
+  "key_terms": [
+   "get_openapi",
+   "openapi"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 92
+ },
+ {
+  "question": "How do I add GraphQL to my app?",
+  "reference_answer": "Use a GraphQL library such as Strawberry and mount its router.",
+  "gold_sources": [
+   "how-to/graphql.md"
+  ],
+  "key_terms": [
+   "Strawberry",
+   "GraphQL"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 93
+ },
+ {
+  "question": "How do I migrate from Pydantic v1 to v2?",
+  "reference_answer": "Use the bump-pydantic tool and follow the migration guide.",
+  "gold_sources": [
+   "how-to/migrate-from-pydantic-v1-to-pydantic-v2.md"
+  ],
+  "key_terms": [
+   "bump-pydantic"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 94
+ },
+ {
+  "question": "How can the input and output schemas of the same model differ in OpenAPI?",
+  "reference_answer": "Control it with separate_input_output_schemas.",
+  "gold_sources": [
+   "how-to/separate-openapi-schemas.md"
+  ],
+  "key_terms": [
+   "separate_input_output_schemas"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 95
+ },
+ {
+  "question": "How do I test code that uses a database?",
+  "reference_answer": "Use a separate test database and override the dependency.",
+  "gold_sources": [
+   "how-to/testing-database.md"
+  ],
+  "key_terms": [
+   "database",
+   "test"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 96
+ },
+ {
+  "question": "How do I split my app into several files with APIRouter?",
+  "reference_answer": "Create APIRouters in modules and include them with include_router.",
+  "gold_sources": [
+   "tutorial/bigger-applications.md"
+  ],
+  "key_terms": [
+   "APIRouter",
+   "include_router"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 97
+ },
+ {
+  "question": "How do I set a prefix and tags for all routes in a router?",
+  "reference_answer": "Pass prefix and tags to APIRouter or include_router.",
+  "gold_sources": [
+   "tutorial/bigger-applications.md"
+  ],
+  "key_terms": [
+   "prefix",
+   "tags"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 98
+ },
+ {
+  "question": "How do I add validation and metadata to a field inside a Pydantic model?",
+  "reference_answer": "Use pydantic Field().",
+  "gold_sources": [
+   "tutorial/body-fields.md"
+  ],
+  "key_terms": [
+   "Field"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 99
+ },
+ {
+  "question": "How do I declare a single value as part of the request body?",
+  "reference_answer": "Use Body() for the parameter.",
+  "gold_sources": [
+   "tutorial/body-multiple-params.md"
+  ],
+  "key_terms": [
+   "Body"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 100
+ },
+ {
+  "question": "How do I declare a list of sub-models inside a model?",
+  "reference_answer": "Declare an attribute typed as list[SubModel].",
+  "gold_sources": [
+   "tutorial/body-nested-models.md"
+  ],
+  "key_terms": [
+   "list",
+   "BaseModel"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 101
+ },
+ {
+  "question": "How do I read a cookie value in my endpoint?",
+  "reference_answer": "Declare a parameter with Cookie().",
+  "gold_sources": [
+   "tutorial/cookie-params.md"
+  ],
+  "key_terms": [
+   "Cookie"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 102
+ },
+ {
+  "question": "Can I declare cookies as a Pydantic model?",
+  "reference_answer": "Yes, annotate with Annotated[Model, Cookie()].",
+  "gold_sources": [
+   "tutorial/cookie-param-models.md"
+  ],
+  "key_terms": [
+   "Cookie",
+   "BaseModel"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 103
+ },
+ {
+  "question": "Can I group several headers in a Pydantic model?",
+  "reference_answer": "Yes, annotate with Annotated[Model, Header()].",
+  "gold_sources": [
+   "tutorial/header-param-models.md"
+  ],
+  "key_terms": [
+   "Header",
+   "BaseModel"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 104
+ },
+ {
+  "question": "How do I declare query parameters with a Pydantic model?",
+  "reference_answer": "Annotate a model parameter with Query().",
+  "gold_sources": [
+   "tutorial/query-param-models.md"
+  ],
+  "key_terms": [
+   "Query",
+   "BaseModel"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 105
+ },
+ {
+  "question": "Can form fields be declared with a Pydantic model?",
+  "reference_answer": "Yes, annotate with Annotated[Model, Form()].",
+  "gold_sources": [
+   "tutorial/request-form-models.md"
+  ],
+  "key_terms": [
+   "Form",
+   "BaseModel"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 106
+ },
+ {
+  "question": "How do I receive files and form fields in the same request?",
+  "reference_answer": "Declare File and Form parameters together.",
+  "gold_sources": [
+   "tutorial/request-forms-and-files.md"
+  ],
+  "key_terms": [
+   "File",
+   "Form"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 107
+ },
+ {
+  "question": "Can I use a class as a dependency?",
+  "reference_answer": "Yes, any callable works, including a class.",
+  "gold_sources": [
+   "tutorial/dependencies/classes-as-dependencies.md"
+  ],
+  "key_terms": [
+   "callable",
+   "class"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 108
+ },
+ {
+  "question": "How do I add a dependency whose return value I do not need?",
+  "reference_answer": "Pass dependencies=[Depends(...)] to the decorator.",
+  "gold_sources": [
+   "tutorial/dependencies/dependencies-in-path-operation-decorators.md"
+  ],
+  "key_terms": [
+   "dependencies"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 109
+ },
+ {
+  "question": "How do I run cleanup code after a dependency, such as closing a database session?",
+  "reference_answer": "Use a dependency with yield; code after yield runs after the response.",
+  "gold_sources": [
+   "tutorial/dependencies/dependencies-with-yield.md"
+  ],
+  "key_terms": [
+   "yield",
+   "finally|after"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 110
+ },
+ {
+  "question": "How do I apply a dependency to the whole application?",
+  "reference_answer": "Pass dependencies=[Depends(...)] to FastAPI().",
+  "gold_sources": [
+   "tutorial/dependencies/global-dependencies.md"
+  ],
+  "key_terms": [
+   "dependencies",
+   "FastAPI("
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 111
+ },
+ {
+  "question": "Is a dependency called several times in the same request?",
+  "reference_answer": "No, the result is cached per request unless use_cache=False.",
+  "gold_sources": [
+   "tutorial/dependencies/sub-dependencies.md"
+  ],
+  "key_terms": [
+   "cache",
+   "use_cache"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 112
+ },
+ {
+  "question": "How do I convert a Pydantic model to JSON-compatible data before saving it?",
+  "reference_answer": "Use jsonable_encoder.",
+  "gold_sources": [
+   "tutorial/encoder.md"
+  ],
+  "key_terms": [
+   "jsonable_encoder"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 113
+ },
+ {
+  "question": "Which extra data types like UUID and datetime can I use?",
+  "reference_answer": "UUID, datetime, date, time, timedelta, Decimal, bytes and more.",
+  "gold_sources": [
+   "tutorial/extra-data-types.md"
+  ],
+  "key_terms": [
+   "UUID",
+   "datetime"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 114
+ },
+ {
+  "question": "How do I avoid repeating fields across similar models such as user input and output?",
+  "reference_answer": "Use a base model and inherit from it.",
+  "gold_sources": [
+   "tutorial/extra-models.md"
+  ],
+  "key_terms": [
+   "inherit|base|subclass",
+   "model"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 115
+ },
+ {
+  "question": "Where can I see the automatic interactive API documentation?",
+  "reference_answer": "At /docs (Swagger UI) and /redoc.",
+  "gold_sources": [
+   "tutorial/first-steps.md"
+  ],
+  "key_terms": [
+   "/docs"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 116
+ },
+ {
+  "question": "How do I serve a built frontend such as React with Vite from my app?",
+  "reference_answer": "Serve the static build with the frontend helper.",
+  "gold_sources": [
+   "tutorial/frontend.md"
+  ],
+  "key_terms": [
+   "frontend"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 117
+ },
+ {
+  "question": "How do I receive a header that can appear several times?",
+  "reference_answer": "Declare the header parameter as a list.",
+  "gold_sources": [
+   "tutorial/header-params.md"
+  ],
+  "key_terms": [
+   "list"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 118
+ },
+ {
+  "question": "How do I set the title and version shown in the API docs?",
+  "reference_answer": "Pass title and version to FastAPI().",
+  "gold_sources": [
+   "tutorial/metadata.md"
+  ],
+  "key_terms": [
+   "title",
+   "version"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 119
+ },
+ {
+  "question": "How do I change the URL where the docs are served?",
+  "reference_answer": "Set docs_url.",
+  "gold_sources": [
+   "tutorial/metadata.md"
+  ],
+  "key_terms": [
+   "docs_url"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 120
+ },
+ {
+  "question": "How do I group endpoints with tags in the docs?",
+  "reference_answer": "Pass tags to the decorator.",
+  "gold_sources": [
+   "tutorial/path-operation-configuration.md"
+  ],
+  "key_terms": [
+   "tags"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 121
+ },
+ {
+  "question": "How do I mark an endpoint as deprecated?",
+  "reference_answer": "Pass deprecated=True.",
+  "gold_sources": [
+   "tutorial/path-operation-configuration.md"
+  ],
+  "key_terms": [
+   "deprecated"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 122
+ },
+ {
+  "question": "How do I restrict a path parameter to a fixed set of values?",
+  "reference_answer": "Use a Python Enum class.",
+  "gold_sources": [
+   "tutorial/path-params.md"
+  ],
+  "key_terms": [
+   "Enum"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 123
+ },
+ {
+  "question": "How do I declare a path parameter that contains a file path with slashes?",
+  "reference_answer": "Use {file_path:path}.",
+  "gold_sources": [
+   "tutorial/path-params.md"
+  ],
+  "key_terms": [
+   ":path"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 124
+ },
+ {
+  "question": "How can a query parameter accept several values?",
+  "reference_answer": "Declare it as list[str] with Query().",
+  "gold_sources": [
+   "tutorial/query-params-str-validations.md"
+  ],
+  "key_terms": [
+   "list"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 125
+ },
+ {
+  "question": "How do I mark a query parameter as deprecated?",
+  "reference_answer": "Pass deprecated=True to Query().",
+  "gold_sources": [
+   "tutorial/query-params-str-validations.md"
+  ],
+  "key_terms": [
+   "deprecated"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 126
+ },
+ {
+  "question": "How do I give a query parameter an alias that is not a valid Python name?",
+  "reference_answer": "Use Query(alias=...).",
+  "gold_sources": [
+   "tutorial/query-params-str-validations.md"
+  ],
+  "key_terms": [
+   "alias"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 127
+ },
+ {
+  "question": "How do I leave out fields that were not set from the response?",
+  "reference_answer": "Use response_model_exclude_unset=True.",
+  "gold_sources": [
+   "tutorial/response-model.md"
+  ],
+  "key_terms": [
+   "response_model_exclude_unset"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 128
+ },
+ {
+  "question": "How do I add example data to the OpenAPI schema of a model?",
+  "reference_answer": "Use json_schema_extra examples or Field(examples=...).",
+  "gold_sources": [
+   "tutorial/schema-extra-example.md"
+  ],
+  "key_terms": [
+   "examples"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 129
+ },
+ {
+  "question": "How do I read the bearer token from the Authorization header?",
+  "reference_answer": "Create an OAuth2PasswordBearer and use it with Depends.",
+  "gold_sources": [
+   "tutorial/security/first-steps.md"
+  ],
+  "key_terms": [
+   "OAuth2PasswordBearer",
+   "Depends"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 130
+ },
+ {
+  "question": "How do I get the current user from a token?",
+  "reference_answer": "Write a get_current_user dependency that decodes the token.",
+  "gold_sources": [
+   "tutorial/security/get-current-user.md"
+  ],
+  "key_terms": [
+   "get_current_user",
+   "Depends"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 131
+ },
+ {
+  "question": "How do I create JWT access tokens?",
+  "reference_answer": "Encode a payload with a secret key using a JWT library.",
+  "gold_sources": [
+   "tutorial/security/oauth2-jwt.md"
+  ],
+  "key_terms": [
+   "jwt",
+   "token"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 132
+ },
+ {
+  "question": "How should passwords be stored?",
+  "reference_answer": "Store only secure hashes of passwords.",
+  "gold_sources": [
+   "tutorial/security/oauth2-jwt.md"
+  ],
+  "key_terms": [
+   "hash"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 133
+ },
+ {
+  "question": "What fields does the OAuth2 password form contain?",
+  "reference_answer": "username and password (plus optional scope, grant_type etc.).",
+  "gold_sources": [
+   "tutorial/security/simple-oauth2.md"
+  ],
+  "key_terms": [
+   "username",
+   "password"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 134
+ },
+ {
+  "question": "How do I send server-sent events?",
+  "reference_answer": "Use the SSE support with an event stream response.",
+  "gold_sources": [
+   "tutorial/server-sent-events.md"
+  ],
+  "key_terms": [
+   "EventSourceResponse|event-stream|SSE"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 135
+ },
+ {
+  "question": "How do I create the database tables with SQLModel?",
+  "reference_answer": "SQLModel.metadata.create_all(engine).",
+  "gold_sources": [
+   "tutorial/sql-databases.md"
+  ],
+  "key_terms": [
+   "create_all"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 136
+ },
+ {
+  "question": "Which open standards is the framework based on?",
+  "reference_answer": "OpenAPI and JSON Schema (and OAuth2).",
+  "gold_sources": [
+   "features.md"
+  ],
+  "key_terms": [
+   "OpenAPI",
+   "JSON Schema"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 137
+ },
+ {
+  "question": "How do I declare a list of strings with type hints?",
+  "reference_answer": "Use list[str].",
+  "gold_sources": [
+   "python-types.md"
+  ],
+  "key_terms": [
+   "list[str]"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 138
+ },
+ {
+  "question": "How do I add custom headers to an HTTPException?",
+  "reference_answer": "Pass headers= to HTTPException.",
+  "gold_sources": [
+   "tutorial/handling-errors.md"
+  ],
+  "key_terms": [
+   "headers"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 139
+ },
+ {
+  "question": "How do I write a custom exception handler?",
+  "reference_answer": "Use @app.exception_handler(ExceptionClass).",
+  "gold_sources": [
+   "tutorial/handling-errors.md"
+  ],
+  "key_terms": [
+   "exception_handler"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 140
+ },
+ {
+  "question": "How do I customise the error returned for invalid request data?",
+  "reference_answer": "Override the handler for RequestValidationError.",
+  "gold_sources": [
+   "tutorial/handling-errors.md"
+  ],
+  "key_terms": [
+   "RequestValidationError"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 141
+ },
+ {
+  "question": "How do I make a file upload optional?",
+  "reference_answer": "Give the parameter a default of None.",
+  "gold_sources": [
+   "tutorial/request-files.md"
+  ],
+  "key_terms": [
+   "None"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 142
+ },
+ {
+  "question": "How do I upload several files at once?",
+  "reference_answer": "Declare list[UploadFile].",
+  "gold_sources": [
+   "tutorial/request-files.md"
+  ],
+  "key_terms": [
+   "list",
+   "UploadFile"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 143
+ },
+ {
+  "question": "How do I restart my app automatically if it crashes?",
+  "reference_answer": "Use a process manager or the orchestrator to restart it.",
+  "gold_sources": [
+   "deployment/concepts.md"
+  ],
+  "key_terms": [
+   "restart"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 144
+ },
+ {
+  "question": "How do I limit the size of request bodies?",
+  "reference_answer": "Enforce a maximum body size, e.g. with middleware or the server.",
+  "gold_sources": [
+   "advanced/request-body-limits.md"
+  ],
+  "key_terms": [
+   "limit",
+   "body"
+  ],
+  "answerable": true,
+  "category": "answerable",
+  "origin": "project2",
+  "id": 145
+ },
+ {
+  "question": "What is the capital city of Australia?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "off-topic",
+  "origin": "project2",
+  "absent_terms": [
+   "canberra"
+  ],
+  "id": 146
+ },
+ {
+  "question": "Who wrote the play Hamlet?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "off-topic",
+  "origin": "project2",
+  "absent_terms": [
+   "shakespeare"
+  ],
+  "id": 147
+ },
+ {
+  "question": "What is the boiling point of water at sea level?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "off-topic",
+  "origin": "project2",
+  "absent_terms": [
+   "boiling point"
+  ],
+  "id": 148
+ },
+ {
+  "question": "How do I bake injera at home?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "off-topic",
+  "origin": "project2",
+  "absent_terms": [
+   "injera"
+  ],
+  "id": 149
+ },
+ {
+  "question": "How many players are on a football team on the field?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "off-topic",
+  "origin": "project2",
+  "absent_terms": [
+   "football"
+  ],
+  "id": 150
+ },
+ {
+  "question": "What is the best way to train for a marathon?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "off-topic",
+  "origin": "project2",
+  "absent_terms": [
+   "marathon"
+  ],
+  "id": 151
+ },
+ {
+  "question": "How do I change a flat tire on a car?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "off-topic",
+  "origin": "project2",
+  "absent_terms": [
+   "flat tire"
+  ],
+  "id": 152
+ },
+ {
+  "question": "Who painted the Mona Lisa?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "off-topic",
+  "origin": "project2",
+  "absent_terms": [
+   "mona lisa"
+  ],
+  "id": 153
+ },
+ {
+  "question": "What causes the seasons on Earth?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "off-topic",
+  "origin": "project2",
+  "absent_terms": [
+   "seasons"
+  ],
+  "id": 154
+ },
+ {
+  "question": "How do I tune a guitar?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "off-topic",
+  "origin": "project2",
+  "absent_terms": [
+   "guitar"
+  ],
+  "id": 155
+ },
+ {
+  "question": "What is the tallest mountain in the world?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "off-topic",
+  "origin": "project2",
+  "absent_terms": [
+   "tallest mountain"
+  ],
+  "id": 156
+ },
+ {
+  "question": "How do plants make food from sunlight?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "off-topic",
+  "origin": "project2",
+  "absent_terms": [
+   "photosynthesis"
+  ],
+  "id": 157
+ },
+ {
+  "question": "What is the population of Brazil?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "off-topic",
+  "origin": "project2",
+  "absent_terms": [
+   "brazil"
+  ],
+  "id": 158
+ },
+ {
+  "question": "How do I make a perfect poached egg?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "off-topic",
+  "origin": "project2",
+  "absent_terms": [
+   "poached"
+  ],
+  "id": 159
+ },
+ {
+  "question": "Who was the first person to walk on the moon?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "off-topic",
+  "origin": "project2",
+  "absent_terms": [
+   "armstrong"
+  ],
+  "id": 160
+ },
+ {
+  "question": "What is the best way to learn a new language?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "off-topic",
+  "origin": "project2",
+  "absent_terms": [
+   "learn a new language"
+  ],
+  "id": 161
+ },
+ {
+  "question": "How many days are in a leap year?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "off-topic",
+  "origin": "project2",
+  "absent_terms": [
+   "leap year"
+  ],
+  "id": 162
+ },
+ {
+  "question": "What are the symptoms of the common cold?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "off-topic",
+  "origin": "project2",
+  "absent_terms": [
+   "common cold"
+  ],
+  "id": 163
+ },
+ {
+  "question": "How do I knit a scarf?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "off-topic",
+  "origin": "project2",
+  "absent_terms": [
+   "knit"
+  ],
+  "id": 164
+ },
+ {
+  "question": "What is the speed of light?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "off-topic",
+  "origin": "project2",
+  "absent_terms": [
+   "speed of light"
+  ],
+  "id": 165
+ },
+ {
+  "question": "Who won the last FIFA World Cup?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "off-topic",
+  "origin": "project2",
+  "absent_terms": [
+   "fifa"
+  ],
+  "id": 166
+ },
+ {
+  "question": "What is the difference between weather and climate?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "off-topic",
+  "origin": "project2",
+  "absent_terms": [
+   "climate"
+  ],
+  "id": 167
+ },
+ {
+  "question": "How do I write a good cover letter?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "off-topic",
+  "origin": "project2",
+  "absent_terms": [
+   "cover letter"
+  ],
+  "id": 168
+ },
+ {
+  "question": "What is inflation in economics?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "off-topic",
+  "origin": "project2",
+  "absent_terms": [
+   "inflation"
+  ],
+  "id": 169
+ },
+ {
+  "question": "How long does it take to fly from Addis Ababa to London?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "off-topic",
+  "origin": "project2",
+  "absent_terms": [
+   "addis ababa"
+  ],
+  "id": 170
+ },
+ {
+  "question": "How do I define a model with the Django ORM and run migrations?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "other-technology",
+  "origin": "project2",
+  "absent_terms": [
+   "django orm",
+   "makemigrations"
+  ],
+  "id": 171
+ },
+ {
+  "question": "How do I use Flask-SQLAlchemy sessions with an application factory?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "other-technology",
+  "origin": "project2",
+  "absent_terms": [
+   "application factory"
+  ],
+  "id": 172
+ },
+ {
+  "question": "How do I write middleware in Express.js?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "other-technology",
+  "origin": "project2",
+  "absent_terms": [
+   "express.js",
+   "expressjs"
+  ],
+  "id": 173
+ },
+ {
+  "question": "How do I create a REST controller in Spring Boot?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "other-technology",
+  "origin": "project2",
+  "absent_terms": [
+   "spring boot"
+  ],
+  "id": 174
+ },
+ {
+  "question": "How do I generate a migration in Ruby on Rails?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "other-technology",
+  "origin": "project2",
+  "absent_terms": [
+   "ruby on rails"
+  ],
+  "id": 175
+ },
+ {
+  "question": "How do I use Eloquent relationships in Laravel?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "other-technology",
+  "origin": "project2",
+  "absent_terms": [
+   "laravel",
+   "eloquent"
+  ],
+  "id": 176
+ },
+ {
+  "question": "How do I use the useEffect hook in React?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "other-technology",
+  "origin": "project2",
+  "absent_terms": [
+   "useeffect"
+  ],
+  "id": 177
+ },
+ {
+  "question": "How do I create a computed property in Vue?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "other-technology",
+  "origin": "project2",
+  "absent_terms": [
+   "computed property"
+  ],
+  "id": 178
+ },
+ {
+  "question": "How do I set up a horizontal pod autoscaler in Kubernetes?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "other-technology",
+  "origin": "project2",
+  "absent_terms": [
+   "horizontal pod autoscaler",
+   "hpa"
+  ],
+  "id": 179
+ },
+ {
+  "question": "How do I write a Terraform module?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "other-technology",
+  "origin": "project2",
+  "absent_terms": [
+   "terraform"
+  ],
+  "id": 180
+ },
+ {
+  "question": "How do I train a convolutional neural network with PyTorch?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "other-technology",
+  "origin": "project2",
+  "absent_terms": [
+   "pytorch"
+  ],
+  "id": 181
+ },
+ {
+  "question": "How do I fit a random forest with scikit-learn?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "other-technology",
+  "origin": "project2",
+  "absent_terms": [
+   "scikit-learn",
+   "random forest"
+  ],
+  "id": 182
+ },
+ {
+  "question": "How do I group rows and compute averages with pandas?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "other-technology",
+  "origin": "project2",
+  "absent_terms": [
+   "pandas"
+  ],
+  "id": 183
+ },
+ {
+  "question": "How do I write a VLOOKUP formula in Excel?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "other-technology",
+  "origin": "project2",
+  "absent_terms": [
+   "vlookup"
+  ],
+  "id": 184
+ },
+ {
+  "question": "How do I rebase a branch in git?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "other-technology",
+  "origin": "project2",
+  "absent_terms": [
+   "git rebase"
+  ],
+  "id": 185
+ },
+ {
+  "question": "How do I write a SQL query with a window function?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "other-technology",
+  "origin": "project2",
+  "absent_terms": [
+   "window function"
+  ],
+  "id": 186
+ },
+ {
+  "question": "How do I create a Spring Data JPA repository?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "other-technology",
+  "origin": "project2",
+  "absent_terms": [
+   "jpa"
+  ],
+  "id": 187
+ },
+ {
+  "question": "How do I define a struct and methods in Go?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "other-technology",
+  "origin": "project2",
+  "absent_terms": [
+   "golang"
+  ],
+  "id": 188
+ },
+ {
+  "question": "How do I handle ownership and borrowing in Rust?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "other-technology",
+  "origin": "project2",
+  "absent_terms": [
+   "borrow checker"
+  ],
+  "id": 189
+ },
+ {
+  "question": "How do I configure nginx as a load balancer with upstream servers?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "other-technology",
+  "origin": "project2",
+  "absent_terms": [
+   "upstream"
+  ],
+  "id": 190
+ },
+ {
+  "question": "How do I build an Android app with Jetpack Compose?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "other-technology",
+  "origin": "project2",
+  "absent_terms": [
+   "jetpack compose"
+  ],
+  "id": 191
+ },
+ {
+  "question": "How do I use async/await with Promises in JavaScript?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "other-technology",
+  "origin": "project2",
+  "absent_terms": [
+   "promise.all"
+  ],
+  "id": 192
+ },
+ {
+  "question": "How do I write a Dockerfile for a Ruby application?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "other-technology",
+  "origin": "project2",
+  "absent_terms": [
+   "gemfile",
+   "ruby application"
+  ],
+  "id": 193
+ },
+ {
+  "question": "How do I set up Redux in a React project?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "other-technology",
+  "origin": "project2",
+  "absent_terms": [
+   "redux"
+  ],
+  "id": 194
+ },
+ {
+  "question": "How do I create a table in Oracle with a sequence?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "other-technology",
+  "origin": "project2",
+  "absent_terms": [
+   "oracle database"
+  ],
+  "id": 195
+ },
+ {
+  "question": "How do I use TensorFlow to build a recurrent neural network?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "other-technology",
+  "origin": "project2",
+  "absent_terms": [
+   "tensorflow"
+  ],
+  "id": 196
+ },
+ {
+  "question": "How do I write unit tests with JUnit?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "other-technology",
+  "origin": "project2",
+  "absent_terms": [
+   "junit"
+  ],
+  "id": 197
+ },
+ {
+  "question": "How do I deploy a static site to Netlify?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "other-technology",
+  "origin": "project2",
+  "absent_terms": [
+   "netlify"
+  ],
+  "id": 198
+ },
+ {
+  "question": "How do I write a C++ class with a virtual destructor?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "other-technology",
+  "origin": "project2",
+  "absent_terms": [
+   "virtual destructor"
+  ],
+  "id": 199
+ },
+ {
+  "question": "How do I write an ActiveRecord scope in Rails?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "other-technology",
+  "origin": "project2",
+  "absent_terms": [
+   "activerecord"
+  ],
+  "id": 200
+ },
+ {
+  "question": "How do I add rate limiting to my API endpoints?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "hard-negative",
+  "origin": "project2",
+  "absent_terms": [
+   "rate limit",
+   "throttl"
+  ],
+  "id": 201
+ },
+ {
+  "question": "How do I model graph relationships in Neo4j?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "hard-negative",
+  "origin": "project2",
+  "absent_terms": [
+   "neo4j"
+  ],
+  "id": 202
+ },
+ {
+  "question": "How do I add Sentry error tracking to my app?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "hard-negative",
+  "origin": "project2",
+  "absent_terms": [
+   "sentry"
+  ],
+  "id": 203
+ },
+ {
+  "question": "How do I expose Prometheus metrics from my service?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "hard-negative",
+  "origin": "project2",
+  "absent_terms": [
+   "prometheus"
+  ],
+  "id": 204
+ },
+ {
+  "question": "How do I serve gRPC from the same application?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "hard-negative",
+  "origin": "project2",
+  "absent_terms": [
+   "grpc"
+  ],
+  "id": 205
+ },
+ {
+  "question": "How do I upload files to Amazon S3?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "hard-negative",
+  "origin": "project2",
+  "absent_terms": [
+   "s3 bucket",
+   "boto3"
+  ],
+  "id": 206
+ },
+ {
+  "question": "How do I add full-text search with Elasticsearch?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "hard-negative",
+  "origin": "project2",
+  "absent_terms": [
+   "elasticsearch"
+  ],
+  "id": 207
+ },
+ {
+  "question": "How do I add GitHub OAuth login for my users?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "hard-negative",
+  "origin": "project2",
+  "absent_terms": [
+   "github oauth",
+   "oauth app on github"
+  ],
+  "id": 208
+ },
+ {
+  "question": "How do I set up a GitLab CI pipeline that tests my app?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "hard-negative",
+  "origin": "project2",
+  "absent_terms": [
+   "gitlab ci",
+   ".gitlab-ci"
+  ],
+  "id": 209
+ },
+ {
+  "question": "How do I run scheduled cron jobs inside my app?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "hard-negative",
+  "origin": "project2",
+  "absent_terms": [
+   "apscheduler",
+   "crontab"
+  ],
+  "id": 210
+ },
+ {
+  "question": "How do I implement API key authentication with a database table of keys?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "hard-negative",
+  "origin": "project2",
+  "absent_terms": [
+   "api key table"
+  ],
+  "id": 211
+ },
+ {
+  "question": "How do I cache responses in Redis with an expiry time?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "hard-negative",
+  "origin": "project2",
+  "absent_terms": [
+   "cache responses in redis",
+   "fastapi-cache"
+  ],
+  "id": 212
+ },
+ {
+  "question": "How do I send transactional emails through SendGrid?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "hard-negative",
+  "origin": "project2",
+  "absent_terms": [
+   "sendgrid"
+  ],
+  "id": 213
+ },
+ {
+  "question": "How do I add Stripe payments to my API?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "hard-negative",
+  "origin": "project2",
+  "absent_terms": [
+   "stripe"
+  ],
+  "id": 214
+ },
+ {
+  "question": "How do I create database migrations with a team workflow and rollback strategy?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "hard-negative",
+  "origin": "project2",
+  "absent_terms": [
+   "rollback strategy"
+  ],
+  "id": 215
+ },
+ {
+  "question": "How do I run a Celery beat scheduler?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "hard-negative",
+  "origin": "project2",
+  "absent_terms": [
+   "celery beat"
+  ],
+  "id": 216
+ },
+ {
+  "question": "How do I do blue-green deployments with zero downtime?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "hard-negative",
+  "origin": "project2",
+  "absent_terms": [
+   "blue-green",
+   "blue green"
+  ],
+  "id": 217
+ },
+ {
+  "question": "How do I add multi-tenancy with a schema per customer?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "hard-negative",
+  "origin": "project2",
+  "absent_terms": [
+   "multi-tenan"
+  ],
+  "id": 218
+ },
+ {
+  "question": "How do I generate PDF reports from my data?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "hard-negative",
+  "origin": "project2",
+  "absent_terms": [
+   "reportlab",
+   "weasyprint"
+  ],
+  "id": 219
+ },
+ {
+  "question": "How do I add i18n translations to my API responses?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "hard-negative",
+  "origin": "project2",
+  "absent_terms": [
+   "gettext"
+  ],
+  "id": 220
+ },
+ {
+  "question": "How do I implement soft deletes in my models?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "hard-negative",
+  "origin": "project2",
+  "absent_terms": [
+   "soft delete"
+  ],
+  "id": 221
+ },
+ {
+  "question": "How do I profile slow endpoints and find bottlenecks?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "hard-negative",
+  "origin": "project2",
+  "absent_terms": [
+   "cprofile",
+   "pyinstrument"
+  ],
+  "id": 222
+ },
+ {
+  "question": "How do I set up a message queue with RabbitMQ consumers?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "hard-negative",
+  "origin": "project2",
+  "absent_terms": [
+   "consumer group",
+   "pika"
+  ],
+  "id": 223
+ },
+ {
+  "question": "How do I add feature flags to my service?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "hard-negative",
+  "origin": "project2",
+  "absent_terms": [
+   "feature flag"
+  ],
+  "id": 224
+ },
+ {
+  "question": "How do I implement optimistic locking for concurrent updates?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "hard-negative",
+  "origin": "project2",
+  "absent_terms": [
+   "optimistic lock"
+  ],
+  "id": 225
+ },
+ {
+  "question": "How do I paginate with cursor-based pagination?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "hard-negative",
+  "origin": "project2",
+  "absent_terms": [
+   "cursor-based",
+   "cursor pagination"
+  ],
+  "id": 226
+ },
+ {
+  "question": "How do I audit-log every change made by a user?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "hard-negative",
+  "origin": "project2",
+  "absent_terms": [
+   "audit log"
+  ],
+  "id": 227
+ },
+ {
+  "question": "How do I add Kafka event streaming?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "hard-negative",
+  "origin": "project2",
+  "absent_terms": [
+   "kafka"
+  ],
+  "id": 228
+ },
+ {
+  "question": "How do I configure AWS Lambda to run my app?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "hard-negative",
+  "origin": "project2",
+  "absent_terms": [
+   "aws lambda"
+  ],
+  "id": 229
+ },
+ {
+  "question": "How do I implement two-factor authentication with TOTP codes?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "hard-negative",
+  "origin": "project2",
+  "absent_terms": [
+   "totp"
+  ],
+  "id": 230
+ },
+ {
+  "question": "How do I load test my API with Locust?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "hard-negative",
+  "origin": "project2",
+  "absent_terms": [
+   "locust"
+  ],
+  "id": 231
+ },
+ {
+  "question": "How do I generate API documentation as a PDF?",
+  "reference_answer": "NOT_IN_DOCS",
+  "gold_sources": [],
+  "key_terms": [],
+  "answerable": false,
+  "category": "hard-negative",
+  "origin": "project2",
+  "absent_terms": [
+   "pdf"
+  ],
+  "id": 232
+ }
+]

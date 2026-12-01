@@ -1,0 +1,10 @@
+feature,auc_answerable_vs_unanswerable
+dense_top1,0.985
+dense_gap12,0.629
+dense_mean5,0.983
+dense_gap15,0.794
+bm25_top1_per_token,0.852
+bm25_gap_ratio,0.553
+agree_top1,0.728
+page_concentration,0.694
+query_len,0.634

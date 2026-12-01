@@ -1,0 +1,15 @@
+method,reward,diff_vs_threshold,ci_low,ci_high
+"LinUCB, all 9 features (original spec)",0.6724,-0.0494,-0.0896,-0.0101
+"LinUCB, dense features only (4)",0.6803,-0.0415,-0.0763,-0.0082
+"LinUCB, top-1 similarity only (1)",0.6957,-0.0262,-0.0616,+0.0106
+"LinUCB, top-1 + gap (2)",0.6859,-0.0359,-0.0738,-0.0003
+"LinUCB, top-1 similarity in 6 bins (tabular)",0.6637,-0.0582,-0.1151,-0.0072
+"LinUCB, top-1 similarity in 4 bins (tabular)",0.6615,-0.0604,-0.1198,-0.0069
+"LinUCB, all features, 20 passes",0.6721,-0.0498,-0.0914,-0.0114
+"LinUCB, all features, alpha=2",0.6657,-0.0561,-0.1057,-0.0085
+"LinUCB, all features, alpha by inner CV",0.6433,-0.0785,-0.1277,-0.0340
+"ridge, all features (full information)",0.6479,-0.0739,-0.1369,-0.0172
+"ridge, top-1 similarity only (full information)",0.6580,-0.0638,-0.1236,-0.0129
+best fixed depth (tuned),0.6415,-0.0803,-0.1435,-0.0237
+"threshold rule (tuned, full information)",0.7218,+0.0000,+0.0000,+0.0000
+PAIRED: LinUCB (original spec) minus best fixed depth,,+0.0309,-0.0208,+0.0872
