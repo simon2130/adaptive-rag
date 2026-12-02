@@ -4,7 +4,7 @@ Follow-up to our first project (*Transformer-based question answering over softw
 In the first project two decisions were fixed by hand: **how many chunks to give the language model (always 4)** and
 **when to say "I don't know" (left to the prompt)**. Here a **LinUCB contextual bandit learns both decisions** from experience.
 
-> Demo video: 
+> Demo video: https://drive.google.com/file/d/1zDRHpfl1q0CpPOfN_aMOC7rE0lJswch7/view
 
 ## 1. Motivation (what the first project showed)
 
